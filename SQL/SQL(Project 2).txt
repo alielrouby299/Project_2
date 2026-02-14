@@ -1,0 +1,227 @@
+📊 MySQL Project Documentation
+
+Project Name: Sales Analysis Project
+Database: Project2
+
+
+🗄 Database Setup
+CREATE DATABASE Project2;
+USE Project2;
+
+
+The project database was created to store and analyze sales data using a star schema design, consisting of one fact table and two dimension tables.
+
+
+🧱 Tables Overview
+🔹 Fact Table
+
+Fact_Orders
+Contains transactional sales data such as orders, sales amount, profit, quantity, discount, and dates.
+
+🔹 Dimension Tables
+
+Dim_Customers
+Contains customer-related information such as customer name, city, state, region, and segment.
+
+Dim_Products
+Contains product-related information such as category and sub-category.
+
+
+🔍 Data Exploration
+View Full Tables
+SELECT * FROM Fact_Orders;
+SELECT * FROM Dim_Products;
+SELECT * FROM Dim_Customers;
+
+
+These queries were used to explore the raw data structure and understand available fields.
+
+
+📌 Column Selection
+Orders Key Information
+SELECT `Order ID`, `Order Date`, Sales, Profit
+FROM Fact_Orders;
+
+Product & Shipping Details
+SELECT Quantity, Discount, `Product ID`, `Ship Mode`
+FROM Fact_Orders;
+
+Customer Geographic Data
+SELECT Segment, Country, State, Region
+FROM Dim_Customers;
+
+
+These queries focus on selecting relevant columns for analysis instead of loading unnecessary data.
+
+
+🔁 Distinct Values Analysis
+Product Categories
+SELECT DISTINCT Category
+FROM Dim_Products;
+
+Customer Segments
+SELECT DISTINCT Segment
+FROM Dim_Customers;
+
+
+Used to identify unique categories and segments available in the dataset.
+
+
+🧪 Sample Data Check
+SELECT *
+FROM Dim_Customers
+LIMIT 10;
+
+
+Displays a sample of customer data for validation and quick inspection.
+
+
+🎯 Filtering Data (WHERE Clause)
+High-Value Sales
+SELECT *
+FROM Fact_Orders
+WHERE Sales > 1000;
+
+Customers by Region
+SELECT *
+FROM Dim_Customers
+WHERE Region = 'West';
+
+SELECT *
+FROM Dim_Customers
+WHERE Region = 'East';
+
+Orders in Specific Date Range
+SELECT *
+FROM Fact_Orders
+WHERE `Order Date` BETWEEN '18/10/2015' AND '26/11/2015';
+
+Customers in Selected Cities
+SELECT *
+FROM Dim_Customers
+WHERE City IN ('New York City', 'Los Angeles');
+
+
+These filters help answer targeted business questions.
+
+
+📊 Sorting & Aggregation
+Orders Sorted by Sales
+SELECT `Order ID`, Sales
+FROM Fact_Orders
+ORDER BY Sales DESC;
+
+Total Orders Count
+SELECT COUNT(*) AS Total_Orders
+FROM Fact_Orders;
+
+Total Sales
+SELECT SUM(Sales) AS Total_Sales
+FROM Fact_Orders;
+
+Average Profit
+SELECT AVG(Profit) AS Avg_Profit
+FROM Fact_Orders;
+
+
+📈 Grouping & Business Metrics
+Sales by Product Category
+SELECT Category, SUM(Sales) AS Total_Sales
+FROM Fact_Orders, Dim_Products
+GROUP BY Category;
+
+Profit by Sub-Category
+SELECT Sub_Category, SUM(Profit) AS Total_Profit
+FROM Fact_Orders, Dim_Products
+GROUP BY `Sub-Category`;
+
+High Performing Categories
+SELECT Category, SUM(Sales) AS Total_Sales
+FROM Fact_Orders, Dim_Products
+GROUP BY Category
+HAVING SUM(Sales) > 500000;
+
+
+🔗 Table Relationships (JOINs)
+Orders with Customer Names
+SELECT o.`Order ID`, c.`Customer Name`, o.Sales
+FROM Fact_Orders o
+JOIN Dim_Customers c
+ON o.`Customer ID` = c.`ï»¿Customer ID`;
+
+Orders with Product Categories
+SELECT o.`Order ID`, p.Category, o.Sales, o.Profit
+FROM Fact_Orders o
+JOIN Dim_Products p
+ON o.`Product ID` = p.`ï»¿Product ID`;
+
+Full Data Model Join
+SELECT o.`Order ID`, c.Region, p.Category, o.Sales, o.Profit
+FROM Fact_Orders o
+JOIN Dim_Customers c ON o.`Customer ID` = c.`ï»¿Customer ID`
+JOIN Dim_Products p ON o.`Product ID` = p.`ï»¿Product ID`;
+
+
+These joins validate the data model and enable multi-dimensional analysis.
+
+
+🏆 Top & Bottom Performance Analysis
+Top 5 Customers by Sales
+SELECT c.`Customer Name`, SUM(o.Sales) AS Total_Sales
+FROM Fact_Orders o
+JOIN Dim_Customers c ON o.`Customer ID` = c.`ï»¿Customer ID`
+GROUP BY c.`Customer Name`
+ORDER BY Total_Sales DESC
+LIMIT 5;
+
+Profit by Region (Lowest First)
+SELECT c.Region, SUM(o.Profit) AS Total_Profit
+FROM Fact_Orders o
+JOIN Dim_Customers c ON o.`Customer ID` = c.`ï»¿Customer ID`
+GROUP BY c.Region
+ORDER BY Total_Profit ASC;
+
+
+💸 Discount & Loss Analysis
+Average Discount per Category
+SELECT p.Category, AVG(o.Discount) AS Avg_Discount
+FROM Fact_Orders o
+JOIN Dim_Products p ON o.`Product ID` = p.`ï»¿Product ID`
+GROUP BY p.Category;
+
+Orders with Discount
+SELECT *
+FROM Fact_Orders
+WHERE Discount > 0;
+
+Orders without Discount
+SELECT *
+FROM Fact_Orders
+WHERE Discount = 0;
+
+Loss-Making Orders
+SELECT `Order ID`, Sales, Profit
+FROM Fact_Orders
+WHERE Profit < 0;
+
+
+📦 Quantity & Order Value Analysis
+Large Quantity Orders
+SELECT *
+FROM Fact_Orders
+WHERE Quantity >= 10;
+
+Average Order Value
+SELECT AVG(Sales) AS Avg_Order_Value
+FROM Fact_Orders;
+
+
+✅ Conclusion
+
+This SQL project demonstrates:
+Strong understanding of SQL fundamentals
+Practical use of filters, joins, aggregations
+Ability to answer business-driven questions
+A clean data model suitable for BI tools such as Power BI
+
+The queries progress from simple exploration to meaningful analytical insights, making this project suitable for both learning and professional showcasing.

@@ -1,0 +1,107 @@
+📊 Dashboards & Visualization Design Documentation
+Dashboard Design & Visualization Strategy
+
+In this project, a comprehensive set of data visualizations and KPIs was created to ensure full analytical coverage of the dataset and to demonstrate proficiency in dashboard design and storytelling.
+
+
+🔹 Visualizations Implemented
+The following visualization types were implemented across the dataset:
+
+- Key Performance Indicators (KPIs)
+Used to highlight high-level metrics and provide instant insights.
+
+- Pie Charts & Donut Charts
+Used to represent proportional and percentage-based distributions.
+
+- Stacked Bar Charts
+Used to compare sub-categories within a total across different dimensions.
+
+- Clustered Bar Charts
+Used for side-by-side comparison of categories.
+
+- Line Charts
+Used to analyze trends and patterns over time.
+
+- Treemaps
+Used to visualize hierarchical relationships and category contributions.
+
+- Interactive Filters (Slicers)
+Applied across all dashboards to allow dynamic filtering based on the available data dimensions.
+
+All visualization types were applied wherever logically applicable to ensure a complete exploration of the dataset.
+
+
+
+🔹 Data Model Implementation
+
+The complete data model was built in Power BI.
+
+
+This includes:
+Relationships between fact and dimension tables
+All calculated columns (fields)
+All business measures
+The model was designed to support:
+Accurate filtering
+Efficient aggregation
+Scalable analysis
+
+
+🔹 Dashboard Design
+
+A single interactive dashboard was created.
+Although multiple dashboards could have been built, one dashboard was intentionally chosen because:
+It clearly communicates the most important insights
+It covers the key metrics and dimensions
+It avoids unnecessary complexity
+
+
+🔹 Visual & UX Considerations
+The dashboard focuses not only on data, but also on user experience (UX).
+
+Key design principles applied:
+Clean and balanced layout
+Carefully selected color palette
+Comfortable colors that are easy on the eyes
+
+
+The goal was to ensure that:
+Users feel comfortable exploring the dashboard
+Visuals enhance insights, not distract from them
+
+
+🔹 Key Outcome
+
+One well-designed dashboard that:
+Is fully interactive
+Covers all critical KPIs
+Presents insights in a clear and user-friendly way
+Emphasis was placed on quality over quantity, prioritizing clarity and usability rather than the number of visuals.
+
+
+
+🎨 Design & Color Strategy
+
+Color selection and layout design were treated as a major challenge in this project
+Significant effort was spent on:
+Choosing harmonious color palettes
+Balancing visual appeal with readability
+Ensuring consistency across charts and KPIs
+Design decisions required time, experimentation, and iteration
+This process significantly improved both visual design skills and dashboard storytelling ability.
+
+
+
+✅ Outcome & Reflection
+
+The final result consists of three polished and visually appealing dashboards
+Each dashboard provides a clear analytical narrative while maintaining strong visual aesthetics
+The project represents a balance between:
+
+
+
+Technical skill
+Analytical thinking
+Visual design and user experience
+After extensive effort, iteration, and patience, the final dashboards reached a quality level that the author is confident and satisfied with.
+It is hoped that any viewer exploring this project will find the dashboards insightful, visually engaging, and easy to understand.

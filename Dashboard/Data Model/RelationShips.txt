@@ -1,0 +1,148 @@
+🔹 Data Modeling Step – SuperStore Project
+
+After cleaning the dataset, the data was further organized into three separate tables to prepare for data modeling and relationships.
+
+
+1️⃣ Splitting the Data
+
+The dataset was divided into three coherent tables, each structured properly.
+
+Purpose:
+To simulate a relational database.
+To avoid repeating columns unnecessarily.
+To make the data ready for Power BI, SQL, or any other relational modeling.
+
+
+2️⃣ Handling Foreign Keys
+
+Columns that serve as foreign keys were moved to separate tables as primary keys.
+
+This ensures:
+No redundancy across tables.
+Clean relationships between tables.
+Easier management and querying.
+
+
+3️⃣ Creating Relationships
+
+After organizing the tables and defining primary/foreign keys, relationships were successfully established.
+
+This allows:
+Joining tables efficiently.
+Building relational data models.
+Practicing database modeling skills.
+
+
+4️⃣ Notes
+
+This step was optional; the dataset could be analyzed as a single table.
+
+However, splitting the data and creating relationships was done intentionally to:
+Practice data modeling
+Prepare the data for future scalable projects
+Understand how tables interact in a relational database.
+
+
+✅ Result
+
+Three separate tables with clean primary and foreign keys.
+Fully prepared for relationship modeling.
+
+Ready for:
+Relational queries
+Dashboards
+Advanced analytics
+
+-----------------------------------------------------------------------------------------------------------------------
+Project 2 - Data Model Documentation
+This document describes the three main tables used in the data model, their fields, and the relationships between them.
+
+1. Dim_Customers
+This dimension table stores customer-related information.
+
+Fields:
+- Customer ID (Primary Key)
+- Customer Name
+- Full Address 
+- Geo Area
+- Major Metro Area 
+- Region
+- Segment
+- State
+- US Region Group
+- City
+- Postal Code
+- Country
+- Customer Priority 
+
+Notes:
+Contains master data for all customers.
+
+Used for filtering, grouping, and labeling in reports.
+
+
+2. Dim_Products
+This dimension table stores product-related information.
+
+Fields:
+- Product ID (Primary Key)
+- Product Type
+- Category
+- Sub-Category
+
+
+Notes:
+Contains master data for all products.
+
+Used for categorizing and analyzing sales and profit by product.
+
+
+3. Fact_Orders
+This fact table stores transactional order data.
+
+Fields:
+- Row ID
+- Order ID
+- Order Date
+- Order Year
+- Order Month
+- Order Weekday
+- Customer ID (Foreign Key → Dim_Customers)
+- Product ID (Foreign Key → Dim_Products)
+- Product Category
+- Quantity
+- Sales
+- Discount
+- Discount Tier
+- Profit
+- Profit Category
+- Order Size Category
+- Sales Performance
+- Shipping Days
+- Shipping Speed
+- Ship Date
+
+
+Notes:
+Contains all order transactions.
+
+Links to Dim_Customers and Dim_Products via foreign keys.
+
+Includes derived fields like Order Month, Profit Category, etc., for easier analysis.
+
+
+
+🔗 Relationships
+Fact_Orders.Customer ID → Dim_Customers.Customer ID (One-to-Many)
+
+Fact_Orders.Product ID → Dim_Products.Product ID (One-to-Many)
+
+
+
+📌 Usage in Analysis
+Use Dim_Customers and Dim_Products for filtering and labeling.
+
+Use Fact_Orders for measures like Sales, Profit, Quantity, etc.
+
+Combine all three tables to create detailed reports (e.g., Sales by Customer, Profit by Product Category).
+

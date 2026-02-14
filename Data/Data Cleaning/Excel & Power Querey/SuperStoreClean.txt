@@ -1,0 +1,58 @@
+🔹 Data Cleaning Steps – Power Query
+
+1️⃣ Row_Id Column
+
+Changed the data type of the Row_Id column from Text to Whole Number
+This ensures proper indexing and avoids issues during analysis or relationships.
+
+
+2️⃣ Date Columns (Order_Date & Ship_Date)
+
+Identified incorrect date formats in the following columns:
+Order_Date
+Ship_Date
+
+Fixed the issue by using:
+
+Change Type → Using Locale
+Locale set to English (United States)
+This step ensures dates are interpreted correctly and prevents date parsing errors.
+
+
+3️⃣ Removing Unused Column (Product_Name)
+
+Removed the Product_Name column
+
+Reason:
+The column does not provide useful insights
+It is not required for the current analysis or dashboard
+Removing unused columns helps reduce data size and improves performance.
+
+
+4️⃣ Numeric Columns Data Type Fix
+
+Changed the data type of the following columns from Text to Decimal Number:
+Sales
+Discount
+Quantity
+Profit
+
+This step allows accurate calculations, aggregations, and visualizations.
+
+
+
+5️⃣ Final Data Validation
+
+After reviewing the dataset:
+No major data quality issues were found
+Only necessary and logical transformations were applied
+
+The result is a clean, reliable dataset ready for:
+Data Analysis
+Dashboards
+Business Insights
+
+
+✅ Result
+
+The dataset is now fully cleaned and structured, making it suitable for building dashboards and performing analysis with confidence.

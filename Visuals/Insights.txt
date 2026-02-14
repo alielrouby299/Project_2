@@ -1,0 +1,147 @@
+📊 Superstore Business Performance Dashboard – Documentation
+
+1️⃣ Dashboard Overview
+
+This dashboard provides a comprehensive overview of Superstore business performance across different regions, categories, segments, and time periods.
+It is designed to help stakeholders quickly understand sales, profit, quantity distribution, and customer behavior through an interactive and visually balanced layout.
+
+
+2️⃣ Filters & Interactivity
+
+The dashboard includes multiple slicers to allow dynamic exploration of data:
+
+Region: Central, East, South, West
+
+Category: Furniture, Office Supplies, Technology
+
+Order Year: Time range slider (2014 – 2017)
+
+These filters enable users to drill down into specific business dimensions and analyze performance from different perspectives.
+
+
+3️⃣ KPI Cards (Top Section)
+
+🔹 Total Customers
+
+Displays the total number of customers: 4,910
+
+Represents the overall customer base of the business.
+
+
+🔹 Total Products
+
+Shows the total number of products: 1,894
+
+Indicates the size and diversity of the product portfolio.
+
+
+🔹 Total Sales
+
+Displays total sales value: 2.30M
+
+Serves as a high-level indicator of business revenue.
+
+
+4️⃣ Visual Analysis Sections
+
+🔹 Total Discount Amount by Segment (Pie Chart)
+
+Consumer segment contributes the highest discount amount (~51.5%).
+
+Corporate segment follows (~28.3%).
+
+Home Office contributes the least (~20.1%).
+
+This highlights how discounts are distributed across customer segments.
+
+
+🔹 Total Quantity by Profit Category (Donut Chart)
+
+Low Profit orders dominate the quantity share (~59%).
+
+Loss Making orders represent a noticeable portion.
+
+High Profit and Medium Profit orders contribute significantly less to total quantity.
+
+This visual reveals that high sales volume does not necessarily mean high profitability.
+
+
+🔹 Total Profit by Sales Performance (Treemap)
+
+Premium Sales generate the highest profit contribution.
+
+Followed by Medium Sales, then Large Sales.
+
+Small Sales contribute the least to profit.
+
+This confirms that higher-value sales have a stronger impact on profitability.
+
+
+🔹 Total Quantity by Segment (Bar Chart)
+
+Consumer segment has the highest total quantity sold.
+
+Corporate segment comes second.
+
+Home Office has the lowest quantity.
+
+This reflects customer demand concentration by segment.
+
+
+🔹 Total Quantity by Sub-Category (Column Chart)
+
+Top-performing sub-categories by quantity:
+
+Binders
+
+Paper
+
+Furnishings
+
+Phones
+
+Lowest-performing sub-categories:
+
+Copiers
+
+Machines
+
+Supplies
+
+This identifies both high-demand and underperforming product areas.
+
+
+5️⃣ Design & UX Considerations
+
+A single dashboard was intentionally designed to avoid information overload.
+
+Color palette is:
+
+Soft
+
+Consistent
+
+Easy on the eyes
+
+Focus is placed on clarity and usability, not just visuals.
+
+Interactive elements allow users to explore insights without complexity.
+
+
+
+📈 Key Business Insights
+
+1️⃣ The Consumer segment is the largest driver of:
+
+Total quantity sold
+Discount amount
+
+2️⃣ A large portion of sales volume comes from low-profit and loss-making orders, indicating margin inefficiencies.
+
+3️⃣ Premium Sales contribute disproportionately more profit compared to other sales categories.
+
+4️⃣ Certain sub-categories (Binders, Paper) have very high demand, while others (Copiers, Machines) show low movement.
+
+5️⃣ Discounts are heavily concentrated in the Consumer segment, which may be impacting overall profitability.
+
+6️⃣ High quantity sold does not always correlate with high profit.

@@ -1,0 +1,421 @@
+📊 Fact_Orders – Fields & Measures Documentation
+
+The Fact_Orders table represents the core transactional data of the project.
+Several calculated columns (fields) and measures were created to enrich analysis, enable better segmentation, and support insightful dashboards.
+
+
+🔹 Calculated Fields (Columns)
+
+1️⃣ Order Size Category
+
+Categorizes orders based on quantity.
+
+Order Size Category =
+SWITCH(
+    TRUE(),
+    Fact_Orders[Quantity] >= 10, "Large Orders",
+    Fact_Orders[Quantity] >= 5,  "Medium Orders",
+    Fact_Orders[Quantity] >= 2,  "Small Orders",
+    "Single Orders"
+)
+
+
+2️⃣ Shipping Days
+
+Calculates the number of days between order date and ship date.
+
+Shipping Days =
+DATEDIFF(
+    Fact_Orders[Order_Date],
+    Fact_Orders[Ship_Date],
+    DAY
+)
+
+
+3️⃣ Shipping Speed
+
+Classifies shipping speed based on delivery duration.
+
+Shipping Speed =
+SWITCH(
+    TRUE(),
+    [Shipping Days] <= 2, "Express",
+    [Shipping Days] <= 5, "Fast",
+    [Shipping Days] <= 7, "Standard",
+    "Slow"
+)
+
+
+4️⃣ Profit Category
+
+Segments orders based on profitability.
+
+Profit Category =
+SWITCH(
+    TRUE(),
+    Fact_Orders[Profit] >= 100, "High Profit",
+    Fact_Orders[Profit] >= 50,  "Medium Profit",
+    Fact_Orders[Profit] >= 0,   "Low Profit",
+    "Loss Making"
+)
+
+
+5️⃣ Discount Tier
+
+Groups orders based on discount level.
+
+Discount Tier =
+SWITCH(
+    TRUE(),
+    Fact_Orders[Discount] >= 0.3,  "High Discount",
+    Fact_Orders[Discount] >= 0.15, "Medium Discount",
+    Fact_Orders[Discount] > 0,     "Low Discount",
+    "No Discount"
+)
+
+
+6️⃣ Sales Performance
+
+Categorizes sales based on total sales value.
+
+Sales Performance =
+SWITCH(
+    TRUE(),
+    Fact_Orders[Sales] >= 1000, "Premium Sale",
+    Fact_Orders[Sales] >= 500,  "Large Sale",
+    Fact_Orders[Sales] >= 100,  "Medium Sale",
+    "Small Sale"
+)
+
+
+7️⃣ Order Month
+
+Extracts the month name from the order date.
+
+Order Month =
+FORMAT(Fact_Orders[Order Date], "MMMM")
+
+
+8️⃣ Order Year
+
+Extracts the year from the order date.
+
+Order Year =
+YEAR(Fact_Orders[Order_Date])
+
+
+9️⃣ Order Weekday
+
+Extracts the weekday name from the order date.
+
+Order Weekday =
+FORMAT(Fact_Orders[Order_Date], "dddd")
+
+
+🔟 Product Category
+
+Derives product category based on Product ID prefix.
+
+Product Category =
+SWITCH(
+    LEFT(Fact_Orders[Product ID], 3),
+    "FUR", "Furniture",
+    "OFF", "Office Supplies",
+    "TEC", "Technology",
+    "Other"
+)
+
+
+
+🔹 Measures
+
+1️⃣ Total Sales
+Total Sales = SUM(Fact_Orders[Sales])
+
+2️⃣ Total Quantity
+Total Quantity = SUM(Fact_Orders[Quantity])
+
+3️⃣ Total Profit
+Total Profit = SUM(Fact_Orders[Profit])
+
+4️⃣ Total Orders
+Total Orders = DISTINCTCOUNT(Fact_Orders[Order ID])
+
+5️⃣ Total Discount Amount
+Total Discount Amount =
+SUMX(
+    Fact_Orders,
+    Fact_Orders[Sales] * Fact_Orders[Discount]
+)
+
+6️⃣ Sales Per Customer
+Sales Per Customer =
+DIVIDE([Total Sales], [Total Customers])
+
+7️⃣ Profitable Orders
+Profitable Orders =
+CALCULATE(
+    [Total Orders],
+    Fact_Orders[Profit] > 0
+)
+
+8️⃣ Profit Rate
+Profit Rate =
+DIVIDE([Profitable Orders], [Total Orders])
+
+9️⃣ Profit Margin %
+Profit Margin % =
+DIVIDE([Total Profit], [Total Sales])
+
+🔟 Orders Per Customer
+Orders Per Customer =
+DIVIDE([Total Orders], [Total Customers])
+
+1️⃣1️⃣ Loss Making Orders
+Loss Making =
+CALCULATE(
+    [Total Orders],
+    Fact_Orders[Profit] < 0
+)
+
+1️⃣2️⃣ Discounted Orders
+Discounted Orders =
+CALCULATE(
+    [Total Orders],
+    Fact_Orders[Discount] > 0
+)
+
+1️⃣3️⃣ Order Count
+Count Order ID =
+COUNT(Fact_Orders[Order ID])
+
+1️⃣4️⃣ Average Quantity per Order
+Average Quantity Per Order =
+DIVIDE([Total Quantity], [Total Orders])
+
+1️⃣5️⃣ Average Profit per Order
+Average Profit Per Order =
+DIVIDE([Total Profit], [Total Orders])
+
+1️⃣6️⃣ Average Order Value
+Average Order Value =
+DIVIDE([Total Sales], [Total Orders])
+
+1️⃣7️⃣ Average Discount Rate
+Average Discount Rate =
+AVERAGE(Fact_Orders[Discount])
+
+
+✅ Summary
+
+The Fact_Orders table includes:
+Rich categorical fields for segmentation
+Time-based fields for trend analysis
+Comprehensive business measures to evaluate performance, profitability, and customer behavior
+This structure enables building powerful dashboards and performing advanced analytical insights.
+
+----------------------------------------------------------------------------------------
+
+📦 Dim_Products – Fields & Measures Documentation
+
+The Dim_Products table contains descriptive product information and is used mainly for categorization and filtering.
+No calculated columns (fields) were required for this table.
+
+
+🔹 Calculated Fields
+
+None
+
+
+
+🔹 Measures
+
+1️⃣ Furniture Products Count
+
+Counts products classified under the Furniture category.
+
+Furniture Count =
+CALCULATE(
+    [Total Products],
+    Dim_Products[Category] = "Furniture"
+)
+
+
+2️⃣ Office Supplies Products Count
+
+Counts products classified under the Office Supplies category.
+
+Office Supplies Count =
+CALCULATE(
+    [Total Products],
+    Dim_Products[Category] = "Office Supplies"
+)
+
+
+3️⃣ Technology Products Count
+
+Counts products classified under the Technology category.
+
+Technology Count =
+CALCULATE(
+    [Total Products],
+    Dim_Products[Category] = "Technology"
+)
+
+
+4️⃣ Products per Sub-Category
+
+Calculates the average number of products per sub-category.
+
+Products Per Sub_Category =
+DIVIDE(
+    [Total Products],
+    [Total Sub_Categories]
+)
+
+
+5️⃣ Total Categories
+
+Counts the total number of unique product categories.
+
+Total Categories =
+DISTINCTCOUNT(Dim_Products[Category])
+
+
+6️⃣ Total Products
+
+Counts the total number of products.
+
+Total Products =
+COUNTROWS(Dim_Products)
+
+
+7️⃣ Total Sub-Categories
+
+Counts the total number of unique product sub-categories.
+
+Total Sub_Categories =
+DISTINCTCOUNT(Dim_Products[Sub_Category])
+
+
+✅ Summary – Dim_Products
+
+Used for product-level segmentation
+Supports category-based analysis
+Enhances filtering and slicing across dashboards
+
+----------------------------------------------------------------------------------------------------
+
+👥 Dim_Customers – Fields & Measures Documentation
+
+The Dim_Customers table contains customer and geographical information.
+Several calculated fields and measures were created to enhance regional, geographic, and customer behavior analysis.
+
+
+
+🔹 Calculated Fields (Columns)
+
+1️⃣ Geo Area
+
+Combines city and region into a single geographic field.
+
+Geo Area =
+Dim_Customers[City] & " - " & Dim_Customers[Region]
+
+
+2️⃣ US Region Group
+
+Groups US regions into standardized region names.
+
+US Region Group =
+SWITCH(
+    Dim_Customers[Region],
+    "West",    "Western Region",
+    "East",    "Eastern Region",
+    "South",   "Southern Region",
+    "Central", "Central Region",
+    "Other"
+)
+
+
+3️⃣ Customer Priority
+
+Classifies customers based on their segment.
+
+Customer Priority =
+SWITCH(
+    Dim_Customers[Segment],
+    "Corporate",     "High Priority",
+    "Home Office",   "Medium Priority",
+    "Consumer",      "Standard Priority",
+    "Low Priority"
+)
+
+
+4️⃣ Major Metro Area
+
+Identifies customers located in major metropolitan cities.
+
+Major Metro Area =
+IF(
+    Dim_Customers[City]
+        IN {"Los Angeles", "New York", "Chicago", "Miami"},
+    "Major City",
+    "Other City"
+)
+
+
+
+🔹 Measures
+
+1️⃣ Total States
+
+Counts the total number of unique states.
+
+Total States =
+DISTINCTCOUNT(Dim_Customers[State])
+
+
+2️⃣ Total Customers
+
+Counts the total number of customers.
+
+Total Customers =
+COUNTROWS(Dim_Customers)
+
+
+3️⃣ Total Cities
+
+Counts the total number of unique cities.
+
+Total Cities =
+DISTINCTCOUNT(Dim_Customers[City])
+
+
+4️⃣ Average Customers per City
+
+Calculates the average number of customers per city.
+
+Average Customers Per City =
+DIVIDE(
+    [Total Customers],
+    [Total Cities]
+)
+
+
+5️⃣ West Region Customers
+
+Counts customers located in the West region.
+
+West Region Customers =
+CALCULATE(
+    [Total Customers],
+    Dim_Customers[Region] = "West"
+)
+
+
+✅ Summary – Dim_Customers
+
+Enables geographical and regional analysis
+Supports customer segmentation
+Improves insights into customer distribution and priority

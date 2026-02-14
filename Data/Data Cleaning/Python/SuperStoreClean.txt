@@ -1,0 +1,103 @@
+📝 Data Cleaning – SuperStore Project (Python / Pandas)
+
+This Python script performs data cleaning on the SuperStore dataset using pandas, making it ready for analysis and dashboards.
+
+
+1️⃣ Load Dataset
+import pandas as pd
+
+df = pd.read_csv(
+    r"C:\Users\EL mahdy\OneDrive\Desktop\Eng.Ali\Projects\Project 2\Data\Raw Data\Sample - Superstore.csv",
+    encoding="latin1"  # Handles encoding issues
+)
+
+# Preview first 10 rows
+df.head(10)
+
+# Inspect data info and missing values
+df.info()
+print(df.isnull().sum())
+
+Explanation:
+The dataset is loaded using latin1 encoding to avoid Unicode errors.
+df.head(10) shows the first 10 rows.
+df.info() shows column types and non-null counts.
+df.isnull().sum() checks missing values in each column.
+
+
+2️⃣ Fix Row ID Data Type
+df["Row ID"] = pd.to_numeric(df["Row ID"], errors="coerce").astype("Int64")
+
+Explanation:
+Converts Row ID from text to numeric (integer).
+errors="coerce" converts invalid entries to NaN.
+.astype("Int64") ensures proper integer type.
+
+
+3️⃣ Fix Date Columns
+df["Order Date"] = pd.to_datetime(
+    df["Order Date"], 
+    format="%m/%d/%Y", 
+    errors="coerce"
+)
+
+df["Ship Date"] = pd.to_datetime(
+    df["Ship Date"], 
+    format="%m/%d/%Y", 
+    errors="coerce"
+)
+
+Explanation:
+Converts Order Date and Ship Date to datetime.
+Using format="%m/%d/%Y" ensures US locale date format.
+errors="coerce" handles invalid date entries.
+
+
+4️⃣ Remove Unused Column
+df.drop(columns=["Product Name"], inplace=True)
+
+Explanation:
+Drops the Product Name column.
+Column was not required for analysis or dashboards, reducing dataset size.
+
+
+5️⃣ Fix Numeric Columns
+numeric_columns = ["Sales", "Discount", "Quantity", "Profit"]
+
+for col in numeric_columns:
+    df[col] = pd.to_numeric(df[col], errors="coerce")
+
+Explanation:
+Converts text columns to decimal numbers.
+Ensures accurate calculations for analysis and dashboards.
+
+
+6️⃣ Final Check
+print(df.info())
+print(df.isnull().sum())
+df.head(10)
+
+Explanation:
+Confirms all types are correct.
+Checks for missing values after cleaning.
+Preview the first 10 cleaned rows.
+
+
+7️⃣ Save Cleaned Dataset
+df.to_csv("SuperStoreClean.csv", index=False)
+
+Explanation:
+Saves the cleaned dataset as SuperStoreClean.csv
+index=False prevents adding an extra index column.
+
+
+✅ Summary
+
+All columns have correct data types.
+Unnecessary columns removed.
+Dates fixed and numeric columns converted.
+
+Dataset ready for:
+Dashboards
+Data Analysis
+Business Insights
